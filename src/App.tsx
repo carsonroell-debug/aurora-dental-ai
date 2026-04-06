@@ -53,7 +53,11 @@ const CLINICS = {
 };
 
 function App() {
-  const [activeClinic, setActiveClinic] = useState<keyof typeof CLINICS>('prime');
+  // URL-based clinic lock: ?clinic=prime shows only that clinic (no selector, no competitors)
+  const urlClinic = new URLSearchParams(window.location.search).get('clinic') as keyof typeof CLINICS | null;
+  const isLocked = urlClinic && CLINICS[urlClinic]; // Personalized mode
+
+  const [activeClinic, setActiveClinic] = useState<keyof typeof CLINICS>(urlClinic && CLINICS[urlClinic] ? urlClinic : 'prime');
   const clinic = CLINICS[activeClinic];
 
   const [messages, setMessages] = useState<Message[]>([
@@ -228,55 +232,73 @@ function App() {
           
           {/* Left Side: Pitch */}
           <div className="space-y-8 animate-in fade-in slide-in-from-left-4 duration-700">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider">
-              <MapPin size={12} /> Local Exclusive: Aurora, ON
-            </div>
+            {!isLocked && (
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider">
+                <MapPin size={12} /> Local Exclusive: Aurora, ON
+              </div>
+            )}
+            {isLocked && (
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-50 border border-green-100 text-green-700 text-xs font-bold uppercase tracking-wider">
+                <Check size={12} /> Live Demo for {clinic.name}
+              </div>
+            )}
             
             <h1 className="text-4xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
-              The AI Front Desk for <span className="text-blue-600">Aurora Dentists.</span>
+              {isLocked ? (
+                <>AI Assistant for <span className="text-blue-600">{clinic.name}.</span></>
+              ) : (
+                <>The AI Front Desk for <span className="text-blue-600">Aurora Dentists.</span></>
+              )}
             </h1>
-            
+
             <p className="text-lg lg:text-xl text-slate-600 leading-relaxed max-w-xl">
-              Turn your website into a 24/7 patient coordinator. Triage emergencies, answer insurance questions, and book appointments while you sleep.
+              {isLocked
+                ? `Your 24/7 patient coordinator. Try asking about hours, services, insurance, or booking an appointment.`
+                : `Turn your website into a 24/7 patient coordinator. Triage emergencies, answer insurance questions, and book appointments while you sleep.`
+              }
             </p>
 
-            {/* Demo Selector */}
-            <div className="p-4 bg-white rounded-2xl border border-blue-100 shadow-sm space-y-3">
-              <p className="text-[10px] font-black uppercase tracking-widest text-blue-600">Select Demo Profile:</p>
-              <div className="flex flex-wrap gap-2">
-                {Object.entries(CLINICS).map(([key, c]) => (
-                  <button
-                    key={key}
-                    onClick={() => setActiveClinic(key as any)}
-                    className={cn(
-                      "px-4 py-2 rounded-xl text-xs font-bold transition-all border-2",
-                      activeClinic === key 
-                        ? "bg-blue-600 border-blue-600 text-white shadow-md scale-105" 
-                        : "bg-white border-slate-100 text-slate-600 hover:border-blue-200"
-                    )}
-                  >
-                    {c.name}
-                  </button>
+            {/* Demo Selector — only show when NOT locked to a specific clinic */}
+            {!isLocked && (
+              <div className="p-4 bg-white rounded-2xl border border-blue-100 shadow-sm space-y-3">
+                <p className="text-[10px] font-black uppercase tracking-widest text-blue-600">Select Demo Profile:</p>
+                <div className="flex flex-wrap gap-2">
+                  {Object.entries(CLINICS).map(([key, c]) => (
+                    <button
+                      key={key}
+                      onClick={() => setActiveClinic(key as any)}
+                      className={cn(
+                        "px-4 py-2 rounded-xl text-xs font-bold transition-all border-2",
+                        activeClinic === key
+                          ? "bg-blue-600 border-blue-600 text-white shadow-md scale-105"
+                          : "bg-white border-slate-100 text-slate-600 hover:border-blue-200"
+                      )}
+                    >
+                      {c.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {!isLocked && (
+              <div className="grid sm:grid-cols-2 gap-4 pt-4">
+                {[
+                  { icon: MessageSquare, title: "24/7 AI Triage", desc: "No patient waits for 2 AM answers." },
+                  { icon: Calendar, title: "Smart Booking", desc: "Syncs with your dental software." },
+                  { icon: TrendingUp, title: "Auto-Blogger", desc: "Weekly dental SEO tips for Aurora." },
+                  { icon: ShieldCheck, title: "HIPAA/PIPEDA Ready", desc: "Secure patient data handling." }
+                ].map((item, i) => (
+                  <div key={i} className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-blue-200 transition-colors group">
+                    <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
+                      <item.icon size={20} />
+                    </div>
+                    <h3 className="font-bold mt-3 text-slate-900">{item.title}</h3>
+                    <p className="text-xs text-slate-500 mt-1">{item.desc}</p>
+                  </div>
                 ))}
               </div>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-4 pt-4">
-              {[
-                { icon: MessageSquare, title: "24/7 AI Triage", desc: "No patient waits for 2 AM answers." },
-                { icon: Calendar, title: "Smart Booking", desc: "Syncs with your dental software." },
-                { icon: TrendingUp, title: "Auto-Blogger", desc: "Weekly dental SEO tips for Aurora." },
-                { icon: ShieldCheck, title: "HIPAA/PIPEDA Ready", desc: "Secure patient data handling." }
-              ].map((item, i) => (
-                <div key={i} className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-blue-200 transition-colors group">
-                  <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
-                    <item.icon size={20} />
-                  </div>
-                  <h3 className="font-bold mt-3 text-slate-900">{item.title}</h3>
-                  <p className="text-xs text-slate-500 mt-1">{item.desc}</p>
-                </div>
-              ))}
-            </div>
+            )}
           </div>
 
           {/* Right Side: Demo App */}
@@ -375,7 +397,8 @@ function App() {
         </div>
       </main>
 
-      {/* SECTION: TESTIMONIALS */}
+      {/* Below sections only on the main landing page, not on personalized clinic demos */}
+      {!isLocked && (<>
       <section id="features" className="py-20 border-t border-slate-100 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-16">
@@ -514,6 +537,7 @@ function App() {
           </div>
         </div>
       </section>
+      </>)}
 
       {/* Footer */}
       <footer className="bg-white border-t py-12">
