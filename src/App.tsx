@@ -53,12 +53,43 @@ const CLINICS = {
 };
 
 function App() {
-  // URL-based clinic lock: ?clinic=prime shows only that clinic (no selector, no competitors)
-  const urlClinic = new URLSearchParams(window.location.search).get('clinic') as keyof typeof CLINICS | null;
-  const isLocked = urlClinic && CLINICS[urlClinic]; // Personalized mode
+  // URL-based modes:
+  //   ?clinic=prime  → hardcoded Aurora demo (personalized)
+  //   ?demo=slug     → pre-crawled lead demo (personalized, dynamic KB)
+  //   (none)         → main landing page with selector + Try Your Website
+  const params = new URLSearchParams(window.location.search);
+  const urlClinic = params.get('clinic') as keyof typeof CLINICS | null;
+  const urlDemo = params.get('demo');
 
   const [activeClinic, setActiveClinic] = useState<keyof typeof CLINICS>(urlClinic && CLINICS[urlClinic] ? urlClinic : 'prime');
   const clinic = CLINICS[activeClinic];
+
+  // Dynamic demo state (loaded from /api/demo)
+  const [demoData, setDemoData] = useState<{ name: string; phone: string; knowledgeBase: string } | null>(null);
+  const [demoLoading, setDemoLoading] = useState(!!urlDemo);
+
+  // Personalized mode = either hardcoded clinic OR dynamic demo
+  const isLocked = (urlClinic && CLINICS[urlClinic]) || demoData;
+  const displayName = demoData ? demoData.name : clinic.name;
+
+  // Load dynamic demo KB on mount
+  useEffect(() => {
+    if (!urlDemo) return;
+    setDemoLoading(true);
+    fetch(`/api/demo?slug=${encodeURIComponent(urlDemo)}`)
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data && data.knowledgeBase) {
+          setDemoData(data);
+          setMessages([{
+            role: 'assistant',
+            content: `Hi! I'm the AI assistant for ${data.name}. I can help with booking, services, hours, insurance, and more. How can I help you today?`
+          }]);
+        }
+        setDemoLoading(false);
+      })
+      .catch(() => setDemoLoading(false));
+  }, [urlDemo]);
 
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -67,8 +98,9 @@ function App() {
     }
   ]);
 
-  // Reset chat when switching clinics
+  // Reset chat when switching clinics (only in non-demo mode)
   useEffect(() => {
+    if (demoData) return; // Don't reset if in demo mode
     setMessages([
       {
         role: 'assistant',
@@ -142,7 +174,14 @@ function App() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(
-          crawlResult
+          demoData
+            ? {
+                knowledgeBase: demoData.knowledgeBase,
+                businessName: demoData.name,
+                phone: demoData.phone,
+                messages: updatedMessages.map(m => ({ role: m.role, content: m.content })),
+              }
+            : crawlResult
             ? {
                 knowledgeBase: crawlResult.knowledgeBase,
                 businessName: crawlResult.businessName,
@@ -239,13 +278,13 @@ function App() {
             )}
             {isLocked && (
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-50 border border-green-100 text-green-700 text-xs font-bold uppercase tracking-wider">
-                <Check size={12} /> Live Demo for {clinic.name}
+                <Check size={12} /> Live Demo for {displayName}
               </div>
             )}
             
             <h1 className="text-4xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
               {isLocked ? (
-                <>AI Assistant for <span className="text-blue-600">{clinic.name}.</span></>
+                <>AI Assistant for <span className="text-blue-600">{displayName}.</span></>
               ) : (
                 <>The AI Front Desk for <span className="text-blue-600">Aurora Dentists.</span></>
               )}

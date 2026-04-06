@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Aurora Dental AI — Leave Behinds</title>
+<style>
+  @page { size: letter; margin: 0.5in; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, 'Segoe UI', sans-serif; background: #f1f5f9; padding: 20px; }
+  h1 { text-align: center; color: #1e293b; margin-bottom: 10px; font-size: 22px; }
+  .subtitle { text-align: center; color: #64748b; margin-bottom: 30px; font-size: 13px; }
+
+  .card {
+    display: flex;
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    page-break-inside: avoid;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .card-left {
+    flex: 1;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card-right {
+    width: 200px;
+    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    gap: 12px;
+  }
+
+  .brand {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #3b82f6;
+  }
+
+  .clinic-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+  }
+
+  .tagline {
+    font-size: 12px;
+    color: #3b82f6;
+    font-weight: 600;
+  }
+
+  .pitch {
+    font-size: 11px;
+    color: #475569;
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+
+  .gaps {
+    margin-top: 4px;
+  }
+
+  .gaps-label {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    margin-bottom: 4px;
+  }
+
+  .gap {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-right: 4px;
+    margin-bottom: 2px;
+  }
+
+  .cta {
+    font-size: 11px;
+    color: #1e293b;
+    margin-top: 4px;
+  }
+
+  .url {
+    font-size: 9px;
+    color: #3b82f6;
+    word-break: break-all;
+    font-family: monospace;
+  }
+
+  .contact {
+    font-size: 9px;
+    color: #94a3b8;
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .qr {
+    width: 140px;
+    height: 140px;
+    border-radius: 12px;
+    border: 3px solid rgba(255,255,255,0.2);
+  }
+
+  .scan-label {
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.3;
+    opacity: 0.9;
+  }
+
+  .price-box {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 8px 16px;
+    text-align: center;
+  }
+
+  .price-from {
+    font-size: 8px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+
+  .price {
+    font-size: 28px;
+    font-weight: 900;
+    color: white;
+  }
+
+  .price span {
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.7;
+  }
+
+  .price-note {
+    font-size: 8px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 600;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .card { box-shadow: none; border: 1px solid #ddd; }
+    h1, .subtitle { display: none; }
+  }
+</style>
+</head>
+<body>
+  <h1>Aurora Dental AI — Walk-In Leave Behinds</h1>
+  <p class="subtitle">Print this page (Ctrl+P) — one card per lead. Cut and hand out during walk-in pitches.</p>
+  
+      <div class="card">
+        <div class="card-left">
+          <div class="brand">Aurora Dental AI</div>
+          <div class="clinic-name">Aurora Gateway Dental</div>
+          <div class="tagline">Your 24/7 AI Patient Coordinator</div>
+          <div class="pitch">
+            I built a custom AI assistant trained on <strong>auroragatewaydental.com</strong>.
+            It answers patient questions, captures leads, and handles after-hours inquiries — all automatically.
+          </div>
+          <div class="gaps">
+            <div class="gaps-label">Opportunities we found:</div>
+            <span class="gap">No blog</span> <span class="gap">No online booking</span>
+          </div>
+          <div class="cta">
+            <strong>Try it now:</strong> Scan the QR code or visit the link below
+          </div>
+          <div class="url">https://aurora-dental-ai.vercel.app/?demo=aurora-gateway-dental</div>
+          <div class="contact">
+            Carson Roell &bull; Local Automation Partners<br/>
+            carson.roell@gmail.com &bull; Aurora, ON
+          </div>
+        </div>
+        <div class="card-right">
+          <img src="data:image/png;base64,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" alt="QR Code" class="qr" />
+          <div class="scan-label">Scan to see<br/>your AI assistant</div>
+          <div class="price-box">
+            <div class="price-from">Starting at</div>
+            <div class="price">$99<span>/mo</span></div>
+            <div class="price-note">Cancel anytime</div>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="card">
+        <div class="card-left">
+          <div class="brand">Aurora Dental AI</div>
+          <div class="clinic-name">Prime Smile Dental Clinic</div>
+          <div class="tagline">Your 24/7 AI Patient Coordinator</div>
+          <div class="pitch">
+            I built a custom AI assistant trained on <strong>primesmiledentalclinic.ca</strong>.
+            It answers patient questions, captures leads, and handles after-hours inquiries — all automatically.
+          </div>
+          <div class="gaps">
+            <div class="gaps-label">Opportunities we found:</div>
+            <span class="gap">No blog</span>
+          </div>
+          <div class="cta">
+            <strong>Try it now:</strong> Scan the QR code or visit the link below
+          </div>
+          <div class="url">https://aurora-dental-ai.vercel.app/?demo=prime-smile-dental-clinic</div>
+          <div class="contact">
+            Carson Roell &bull; Local Automation Partners<br/>
+            carson.roell@gmail.com &bull; Aurora, ON
+          </div>
+        </div>
+        <div class="card-right">
+          <img src="data:image/png;base64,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" alt="QR Code" class="qr" />
+          <div class="scan-label">Scan to see<br/>your AI assistant</div>
+          <div class="price-box">
+            <div class="price-from">Starting at</div>
+            <div class="price">$99<span>/mo</span></div>
+            <div class="price-note">Cancel anytime</div>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="card">
+        <div class="card-left">
+          <div class="brand">Aurora Dental AI</div>
+          <div class="clinic-name">Dr. Norman Orschel Dental Clinic</div>
+          <div class="tagline">Your 24/7 AI Patient Coordinator</div>
+          <div class="pitch">
+            I built a custom AI assistant trained on <strong>auroradentists.ca</strong>.
+            It answers patient questions, captures leads, and handles after-hours inquiries — all automatically.
+          </div>
+          <div class="gaps">
+            <div class="gaps-label">Opportunities we found:</div>
+            <span class="gap">No blog</span> <span class="gap">No online booking</span>
+          </div>
+          <div class="cta">
+            <strong>Try it now:</strong> Scan the QR code or visit the link below
+          </div>
+          <div class="url">https://aurora-dental-ai.vercel.app/?demo=dr-norman-orschel-dental-clini</div>
+          <div class="contact">
+            Carson Roell &bull; Local Automation Partners<br/>
+            carson.roell@gmail.com &bull; Aurora, ON
+          </div>
+        </div>
+        <div class="card-right">
+          <img src="data:image/png;base64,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" alt="QR Code" class="qr" />
+          <div class="scan-label">Scan to see<br/>your AI assistant</div>
+          <div class="price-box">
+            <div class="price-from">Starting at</div>
+            <div class="price">$99<span>/mo</span></div>
+            <div class="price-note">Cancel anytime</div>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="card">
+        <div class="card-left">
+          <div class="brand">Aurora Dental AI</div>
+          <div class="clinic-name">Aurora Family Dentistry</div>
+          <div class="tagline">Your 24/7 AI Patient Coordinator</div>
+          <div class="pitch">
+            I built a custom AI assistant trained on <strong>aurorafamilydentistry.ca</strong>.
+            It answers patient questions, captures leads, and handles after-hours inquiries — all automatically.
+          </div>
+          <div class="gaps">
+            <div class="gaps-label">Opportunities we found:</div>
+            <span class="gap">No blog</span> <span class="gap">No online booking</span>
+          </div>
+          <div class="cta">
+            <strong>Try it now:</strong> Scan the QR code or visit the link below
+          </div>
+          <div class="url">https://aurora-dental-ai.vercel.app/?demo=aurora-family-dentistry</div>
+          <div class="contact">
+            Carson Roell &bull; Local Automation Partners<br/>
+            carson.roell@gmail.com &bull; Aurora, ON
+          </div>
+        </div>
+        <div class="card-right">
+          <img src="data:image/png;base64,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" alt="QR Code" class="qr" />
+          <div class="scan-label">Scan to see<br/>your AI assistant</div>
+          <div class="price-box">
+            <div class="price-from">Starting at</div>
+            <div class="price">$99<span>/mo</span></div>
+            <div class="price-note">Cancel anytime</div>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="card">
+        <div class="card-left">
+          <div class="brand">Aurora Dental AI</div>
+          <div class="clinic-name">St. Andrew's Dental Centre</div>
+          <div class="tagline">Your 24/7 AI Patient Coordinator</div>
+          <div class="pitch">
+            I built a custom AI assistant trained on <strong>standrewsdental.ca</strong>.
+            It answers patient questions, captures leads, and handles after-hours inquiries — all automatically.
+          </div>
+          <div class="gaps">
+            <div class="gaps-label">Opportunities we found:</div>
+            <span class="gap">No blog</span> <span class="gap">No online booking</span>
+          </div>
+          <div class="cta">
+            <strong>Try it now:</strong> Scan the QR code or visit the link below
+          </div>
+          <div class="url">https://aurora-dental-ai.vercel.app/?demo=st-andrew-s-dental-centre</div>
+          <div class="contact">
+            Carson Roell &bull; Local Automation Partners<br/>
+            carson.roell@gmail.com &bull; Aurora, ON
+          </div>
+        </div>
+        <div class="card-right">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAAAAAklEQVR4AewaftIAAAlPSURBVO3B0Y1c2wpF0emtzoNASIbQSIZAiMTP36iQ9j1VtttPa4wfP39BRF46iMjqICKrg4isDiKyOojI6ouFefCddCWTeXCjK3nKPJi6klfMgxtdyWQe3OhKJvNg6kpumQe/W1cymQffSVcyHURkdRCR1UFEVgcRWX3xH3Qlv5t5cKsrmcyDyTy40ZXcMA9e6Uom8+CprmQyD26YB690JVNXMpkHU1fyJ3Qlv5t5cOMgIquDiKwOIrI6iMjqizeZB091JZ/WlUzmwdSVTObBja7kFfPghnkwdSWTefBp5sGNruSGeTB1JZ9mHjzVlTx1EJHVQURWBxFZHURk9cU/zDz4G8yDd3Qlk3nwVFdyyzyYupLJPHjKPJi6kn/RQURWBxFZHURkdRCR1Rf/Z7qST+pK/oSu5Cnz4B3mgbx2EJHVQURWBxFZHURk9cWbupLvxDx4qiuZzIOpK3nFPLjRlUzmwY2u5B1dyQ3z4EZXMpkHn9aV/A0HEVkdRGR1EJHVQURWX/wH5sF315VM5sHUlUzmwdSVTObBK13JZB481ZVM5sHUlUzmwS3zYOpKJvPgTzAPvouDiKwOIrI6iMjqICKrg4isfvz8hX+UeXCjK5nMg6krmcyDqSt5h3lwoyt5yjy41ZXcMA9udCX/Lw4isjqIyOogIquDiKx+/PyFF8yDqSt5yjyYupLJPHhHVzKZB1NXMpkH7+hKnjIPbnQlN8yDd3QlN8yD76QruWEeTF3JdBCR1UFEVgcRWR1EZPXj5y+8wTy40ZW8wzyYupLfzTy41ZVM5sHUldwwD250JbfMg6krmcyDT+pKbpkHv1tXcuMgIquDiKwOIrI6iMjqi4V5MHUlU1cymQeTefCOrmQyD250JZN5MHUlU1cymQfvMA+mrmTqSibz4E/oSibz4CnzYOpK3tGVTObB1JU8dRCR1UFEVgcRWR1EZPXFb9CV3DAPpq7kFfNg6kom8+BGV3LDPHhHVzKZB091JZN5cKsr+aSu5E/oSp4yD6au5MZBRFYHEVkdRGR1EJHVF4uu5JPMg6krmcyDV7qS76IrecU8eMo8+FvMg6krmbqSyTyYupLJPPhOzIOpK5kOIrI6iMjqICKrg4isvvgPzIOpK/mkruQdXclkHtzoSm6YB7e6ksk8uNGVfJp5MHUlN8yDT+pKbpkHN7qSTzqIyOogIquDiKwOIrL64psxD97RlXx3XclkHjxlHrzDPJi6kk/qSibz4NPMgxtdyY2DiKwOIrI6iMjqICKrg4isfvz8hTeYB1NXcsM8mLqSTzMPpq7kuzMPnupKXjEPpq7kKfPgRldyyzy40ZVM5sGNruTGQURWBxFZHURkdRCR1Y+fv3DJPLjRldwwDz6tK/kk82DqSl4xD250JU+ZB1NX8ieYB1NXcsM8uNWV3DAPPqkrmQ4isjqIyOogIquDiKy+WJgHN7qSG+bBja7klnlwwzx4qiu51ZXcMA+e6kpumAe3upKnzIOnupJb5sHUldwwD6au5MZBRFYHEVkdRGR1EJHVF4uu5G8wD251JU91JU+ZB7e6kqkrmcyDp8yDqSt5xTy4YR481ZW8wzyYupIb5sHUlTx1EJHVQURWBxFZHURk9cXCPJi6khvmwVNdyS3zYOpKvhPz4JPMg08zD6au5IZ58N2ZB1NXcuMgIquDiKwOIrI6iMjqi0VXMpkHT3Ulk3kwmQe3upJPMg9udCXvMA9udCWTeXDDPHilK5nMg6e6khvmwd/SlTx1EJHVQURWBxFZHURk9ePnL7xgHkxdyQ3zYOpK3mEe/A1dyS3z4EZX8pR58GldyVPmwVNdySvmwY2u5IZ5MHUlNw4isjqIyOogIquDiKy+eJN58EnmwStdySeZB0+ZB7e6ksk8mLqSG13JO8yDyTyYupLJPPhOzIMbXclTBxFZHURkdRCR1UFEVgcRWX2x6Eqe6kom8+BGV/KKeXCjK7nRlUzmwd9iHkxdyWQeTF3JZB78CV3JZB5MXclkHryjK5nMgxvmwdSVTAcRWR1EZHUQkdVBRFZfvKkrudGVTObBZB680pU8ZR5MXcnUlUzmwdSVvGIe3OhKJvPgRlfyaV3Jja7kRlfyaV3JZB78bgcRWR1EZHUQkdVBRFZfLMyDqSuZzIOpK5nMgxtdyS3z4HfrSibz4JWuZDIPbnQlk3lwoyuZupJXzIMb5sEndSVTV3LLPPikruTGQURWBxFZHURkdRCR1ReLruQp8+Ap8+CVrmTqSp4yD6au5E/oSibzYOpKJvPghnnwjq5kMg+eMg+mruTTupJPOojI6iAiq4OIrA4isvrx8xfeYB7c6Eom82DqSm6ZBze6kqfMg6kreYd5cKMruWEe3OpKJvNg6kpumAdTVzKZB7e6kqfMg6krmcyDqSuZDiKyOojI6iAiq4OIrL5YmAc3upIb5sEN8+CVruSTzINPMw+mruRGVzKZB59mHnxSVzKZB+8wD250Jb/bQURWBxFZHURkdRCR1Y+fv/CPMg9udCWTeTB1JTfMgz+hK/k08+Bv6EreYR5MXckN82DqSm4cRGR1EJHVQURWBxFZfbEwD76TruQp82DqSibz4EZX8op5MHUlN8yDG+bBp3Ulk3kwdSU3zIMb5sErXckndSVPHURkdRCR1UFEVgcRWR1EZPXFf9CV/G7mwa2u5HfrSv6EruSTupJXzIPJPJi6ksk8mLqSp7qSd5gHN7qSpw4isjqIyOogIquDiKy+eJN58FRX8g7zYOpKbpgHU1cymQe3upLJPJi6khvmwY2u5E/oSp4yD/4W82DqSm4cRGR1EJHVQURWBxFZffEP60om82DqSqau5E/oSm6YBze6khvmwa2uZDIPvpOuZDIPpq7khnkwdSXTQURWBxFZHURkdRCR1Rf/Z7qSyTz4pK7kFfNg6kom8+A7MQ+mruSTzINbXclT5sHUlUxdyY2DiKwOIrI6iMjqICKrL97UlXx3XclT5sE7zIMbXclkHkzmwY2u5BXz4Cnz4EZXMnUlk3lwyzyYupLJPJjMg6kruXEQkdVBRFYHEVkdRGT14+cvvGAefCddyWQeTF3JZB7c6EpumAevdCU3zIOpK7lhHryjK5nMg6kruWEeTF3JZB68oyuZzINP6kqmg4isDiKyOojI6iAiqx8/f0FEXjqIyOogIquDiKwOIrL6HygKrWN9tDYjAAAAAElFTkSuQmCC" alt="QR Code" class="qr" />
+          <div class="scan-label">Scan to see<br/>your AI assistant</div>
+          <div class="price-box">
+            <div class="price-from">Starting at</div>
+            <div class="price">$99<span>/mo</span></div>
+            <div class="price-note">Cancel anytime</div>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="card">
+        <div class="card-left">
+          <div class="brand">Aurora Dental AI</div>
+          <div class="clinic-name">Weingarten Dental</div>
+          <div class="tagline">Your 24/7 AI Patient Coordinator</div>
+          <div class="pitch">
+            I built a custom AI assistant trained on <strong>weingartendental.com</strong>.
+            It answers patient questions, captures leads, and handles after-hours inquiries — all automatically.
+          </div>
+          <div class="gaps">
+            <div class="gaps-label">Opportunities we found:</div>
+            <span class="gap">No blog</span> <span class="gap">No online booking</span>
+          </div>
+          <div class="cta">
+            <strong>Try it now:</strong> Scan the QR code or visit the link below
+          </div>
+          <div class="url">https://aurora-dental-ai.vercel.app/?demo=weingarten-dental</div>
+          <div class="contact">
+            Carson Roell &bull; Local Automation Partners<br/>
+            carson.roell@gmail.com &bull; Aurora, ON
+          </div>
+        </div>
+        <div class="card-right">
+          <img src="data:image/png;base64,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" alt="QR Code" class="qr" />
+          <div class="scan-label">Scan to see<br/>your AI assistant</div>
+          <div class="price-box">
+            <div class="price-from">Starting at</div>
+            <div class="price">$99<span>/mo</span></div>
+            <div class="price-note">Cancel anytime</div>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="card">
+        <div class="card-left">
+          <div class="brand">Aurora Dental AI</div>
+          <div class="clinic-name">Aurora Dental Studio</div>
+          <div class="tagline">Your 24/7 AI Patient Coordinator</div>
+          <div class="pitch">
+            I built a custom AI assistant trained on <strong>auroradentalstudio.ca</strong>.
+            It answers patient questions, captures leads, and handles after-hours inquiries — all automatically.
+          </div>
+          <div class="gaps">
+            <div class="gaps-label">Opportunities we found:</div>
+            <span class="gap">No blog</span> <span class="gap">No online booking</span>
+          </div>
+          <div class="cta">
+            <strong>Try it now:</strong> Scan the QR code or visit the link below
+          </div>
+          <div class="url">https://aurora-dental-ai.vercel.app/?demo=aurora-dental-studio</div>
+          <div class="contact">
+            Carson Roell &bull; Local Automation Partners<br/>
+            carson.roell@gmail.com &bull; Aurora, ON
+          </div>
+        </div>
+        <div class="card-right">
+          <img src="data:image/png;base64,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" alt="QR Code" class="qr" />
+          <div class="scan-label">Scan to see<br/>your AI assistant</div>
+          <div class="price-box">
+            <div class="price-from">Starting at</div>
+            <div class="price">$99<span>/mo</span></div>
+            <div class="price-note">Cancel anytime</div>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="card">
+        <div class="card-left">
+          <div class="brand">Aurora Dental AI</div>
+          <div class="clinic-name">Hollidge Dentistry</div>
+          <div class="tagline">Your 24/7 AI Patient Coordinator</div>
+          <div class="pitch">
+            I built a custom AI assistant trained on <strong>hollidgedentistry.com</strong>.
+            It answers patient questions, captures leads, and handles after-hours inquiries — all automatically.
+          </div>
+          <div class="gaps">
+            <div class="gaps-label">Opportunities we found:</div>
+            <span class="gap">No online booking</span>
+          </div>
+          <div class="cta">
+            <strong>Try it now:</strong> Scan the QR code or visit the link below
+          </div>
+          <div class="url">https://aurora-dental-ai.vercel.app/?demo=hollidge-dentistry</div>
+          <div class="contact">
+            Carson Roell &bull; Local Automation Partners<br/>
+            carson.roell@gmail.com &bull; Aurora, ON
+          </div>
+        </div>
+        <div class="card-right">
+          <img src="data:image/png;base64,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" alt="QR Code" class="qr" />
+          <div class="scan-label">Scan to see<br/>your AI assistant</div>
+          <div class="price-box">
+            <div class="price-from">Starting at</div>
+            <div class="price">$99<span>/mo</span></div>
+            <div class="price-note">Cancel anytime</div>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="card">
+        <div class="card-left">
+          <div class="brand">Aurora Dental AI</div>
+          <div class="clinic-name">Hunter's Gate Dental</div>
+          <div class="tagline">Your 24/7 AI Patient Coordinator</div>
+          <div class="pitch">
+            I built a custom AI assistant trained on <strong>huntersgatedental.com</strong>.
+            It answers patient questions, captures leads, and handles after-hours inquiries — all automatically.
+          </div>
+          <div class="gaps">
+            <div class="gaps-label">Opportunities we found:</div>
+            <span class="gap">No blog</span> <span class="gap">No online booking</span>
+          </div>
+          <div class="cta">
+            <strong>Try it now:</strong> Scan the QR code or visit the link below
+          </div>
+          <div class="url">https://aurora-dental-ai.vercel.app/?demo=hunter-s-gate-dental</div>
+          <div class="contact">
+            Carson Roell &bull; Local Automation Partners<br/>
+            carson.roell@gmail.com &bull; Aurora, ON
+          </div>
+        </div>
+        <div class="card-right">
+          <img src="data:image/png;base64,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" alt="QR Code" class="qr" />
+          <div class="scan-label">Scan to see<br/>your AI assistant</div>
+          <div class="price-box">
+            <div class="price-from">Starting at</div>
+            <div class="price">$99<span>/mo</span></div>
+            <div class="price-note">Cancel anytime</div>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="card">
+        <div class="card-left">
+          <div class="brand">Aurora Dental AI</div>
+          <div class="clinic-name">Dr. Harry Weingarten & Associates</div>
+          <div class="tagline">Your 24/7 AI Patient Coordinator</div>
+          <div class="pitch">
+            I built a custom AI assistant trained on <strong>auroratoothdental.com</strong>.
+            It answers patient questions, captures leads, and handles after-hours inquiries — all automatically.
+          </div>
+          <div class="gaps">
+            <div class="gaps-label">Opportunities we found:</div>
+            <span class="gap">No online booking</span>
+          </div>
+          <div class="cta">
+            <strong>Try it now:</strong> Scan the QR code or visit the link below
+          </div>
+          <div class="url">https://aurora-dental-ai.vercel.app/?demo=dr-harry-weingarten-associates</div>
+          <div class="contact">
+            Carson Roell &bull; Local Automation Partners<br/>
+            carson.roell@gmail.com &bull; Aurora, ON
+          </div>
+        </div>
+        <div class="card-right">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAAAAAklEQVR4AewaftIAAAl2SURBVO3B0W0kSw5FwaNE+0FD6AxNozM0hJZo9U1UAjnVpZHe7I34+PyCiFxaiMjWQkS2FiKytRCRrYWIbL3YMA9+k67khHnw23UlP8U8mLqSE+bB1JVM5sHUlUzmwW/SlUwLEdlaiMjWQkS2FiKy9eIPdCXfzTz4G7qSyTyYupJT5sHUlZwwD6auZDIPpq5kMg+udCVPMg+mruQdXcl3Mw9OLERkayEiWwsR2VqIyNaLN5kHd3Ul7zAPpq5kMg8m8+BpXclkHkxdyV1dyWQeTF3JFfPgRFcydSU/xTy4qyu5ayEiWwsR2VqIyNZCRLZe/GPMg7u6ksk8ONWVTF3JZB5MXckJ82DqSibz4EpXMpkHk3lwV1fyr1iIyNZCRLYWIrK1EJGtF/+nupLJPJi6klPmwdSV3GUePM08ONGV3GUeTF3Jf9FCRLYWIrK1EJGthYhsvXhTV/JfZB7cZR6cMg/u6kom82AyD6au5GnmwU/pSn7CQkS2FiKytRCRrYWIbL34A+bBb9eVTObB1JVM5sE7upLJPJi6ksk8mLqSE13JZB5c6Uom82DqSk50JZN58A7z4LdYiMjWQkS2FiKytRCRrYWIbL3Y6Er+FV3JZB6cMA+eZh7c1ZVM5sHf0JVM5sFdXclvtxCRrYWIbC1EZGshIlsfn1+4YB5MXclkHvwNXckJ82DqSibzYOpKJvNg6kqumAcnupLvZh78DV3JZB5MXclkHvwNXcldCxHZWojI1kJEthYisvXiG3Qlf4N5MHUlJ7qSyTyYupLJPDjVlZwwD6auZDIPTnQlV8yDqSv5bubB1JVcMQ+mruSEeTCZB1NXcmIhIlsLEdlaiMjWQkS2Pj6/cME8ONGVTObB07qSJ5kHU1cymQdTV3LFPDjRlUzmwYmu5IR5cKUrucs8uKsrmcyDU13JXebBia5kWojI1kJEthYisrUQka0Xf6AreVJXcso8mLqSyTw40ZWc6Ere0ZU8yTw40ZVcMQ+mruRJXclkHrzDPJi6khNdyWQenFiIyNZCRLYWIrK1EJGtFxtdyQnzYOpK7jIP3tGVTObBZB7c1ZWcMg+e1JWcMA9OmQe/SVcymQeTefDdFiKytRCRrYWIbC1EZOvj8wsXzIOpK5nMg7u6klPmwZO6ksk8ONGVPM08eFJXcsU8mLqS72YeTF3JFfNg6kp+wkJEthYisrUQka2FiGy9eFNXcpd5cKoreZJ5MHUlk3kwmQfv6EpOdCUnzINTXcld5sGTzINT5sGJruSEeTB1JdNCRLYWIrK1EJGthYhsLURk6+PzC4fMgyd1Je8wD36TrmQyD6au5IR58LSuZDIPpq5kMg9OdCWTeTB1JVfMgxNdyXdbiMjWQkS2FiKytRCRrRcb5sGTupIT5sE7upLJPDjRlUzmwTu6khPmwV1dyWQevMM8+G7mwZWuZDIPTpgHU1cymQdTVzItRGRrISJbCxHZWojI1sfnFw6ZB1NXcsI8ONGVnDIPTnQld5kHU1dyxTy4qyu5yzx4R1cymQdTV3LCPJi6kqeZB3d1JScWIrK1EJGthYhsLURk6+PzCxfMg6krmcyDu7qSyTw41ZVM5sGJruQu8+BKV3LCPJi6khPmwTu6khPmwW/SlUzmwdSVTObBia5kWojI1kJEthYisrUQka2Pzy9cMA/u6kqeZh7c1ZVM5sGJruQd5sHUlTzJPHhaV3KXefCOrmQyD6au5C7zYOpKpoWIbC1EZGshIlsLEdn6+PzCBfPgRFdywjx4R1cymQffrSt5mnlwoiu5yzy40pVM5sGTupLJPDjVlUzmwV1dyV0LEdlaiMjWQkS2FiKy9eJN5sHUlUxdyW/SlUzmwdPMgxNdyWQeTF3JZB6cMg+mrmQyD050JZN5cKIrOdWVTObB1JVM5sHUlZxYiMjWQkS2FiKytRCRrRd/oCuZzIPJPDjRlUzmwamu5DcxD57UlTytK3mSeTB1JZN5MJkHP8U8mLqSaSEiWwsR2VqIyNZCRLYWIrL14geZB1NXcsU8mMyDJ3Ulk3kwdSVPMw+mrmQyD050Je/oSn67ruREVzKZBycWIrK1EJGthYhsLURk68WbupInmQdXupLJPHiSeTB1Jae6ksk8mLqSE+bB1JWcMA9OdSWTeTB1JZN5MHUlP8U8eNJCRLYWIrK1EJGthYhsvfgD5sFdXcmJruSndCUnzINTXclkHpzoSibz4ERXcsU8ONGVnOhKJvNg6kpOmQdTVzKZB1NX8qSFiGwtRGRrISJbCxHZevEHupLJPHiSefC0rmQyD+7qSq6YB5N5cKIrmcyDqSt5R1dyl3lwois5YR5c6Uom82DqSk6YBye6kmkhIlsLEdlaiMjWQkS2Pj6/cME8mLqSyTy4qys5ZR5MXclkHjypKzllHkxdyV3mwV1dyRXz4ERXcpd5MHUlv4l5MHUl00JEthYisrUQka2FiGy9+AZdyWQeTObBO8yDqSuZzIOpK5nMg8k8eJp5MHUlJ7qSE+bBla5kMg8m8+BEV3LCPHhaVzKZB1NXMnUlJxYisrUQka2FiGwtRGTr4/ML/1HmwYmu5C7z4FRXMpkHU1cymQdP6kqumAd3dSUnzIOpK3mHeXCiK3nSQkS2FiKytRCRrYWIbL3YMA9+k65k6kom82AyD6auZDIPTnQlV8yDJ3Ulk3lwwjy40pVM5sHUlUzmwdSV3GUeXOlKTnQlk3lwV1cyLURkayEiWwsR2VqIyNZCRLZe/IGu5LuZB6fMg7vMgxNdyd/QlfyUruQndCXvMA+mrmQyD+5aiMjWQkS2FiKytRCRrRdvMg/u6kqe1pVM5sHUlZwwD97RlZwwD6auZOpKTpgHV8yDqSuZzIMT5sEJ8+BpXclkHpzoSk4sRGRrISJbCxHZWojI1ov/A13JZB5MXcnTzIOpK5m6krvMg6d1JXeZB+/oSibzYDIPpq7khHkwdSXTQkS2FiKytRCRrYWIbL34x5gHU1dywjyYupLJPLjSlXw382DqSn67ruQdXclkHkzmwZMWIrK1EJGthYhsLURk68WbupKf0pVM5sGTzIN3mAdTVzKZBye6ksk8ONWVTObB1JVM5sFPMQ+mruQu8+DEQkS2FiKytRCRrYWIbL34A+bBb2IenDAPpq5kMg+e1pVM5sHUldzVlUzmwTvMgxNdyQnz4FRXcpd58KSFiGwtRGRrISJbCxHZ+vj8gohcWojI1kJEthYisrUQka3/AXscwaCr8iNjAAAAAElFTkSuQmCC" alt="QR Code" class="qr" />
+          <div class="scan-label">Scan to see<br/>your AI assistant</div>
+          <div class="price-box">
+            <div class="price-from">Starting at</div>
+            <div class="price">$99<span>/mo</span></div>
+            <div class="price-note">Cancel anytime</div>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="card">
+        <div class="card-left">
+          <div class="brand">Aurora Dental AI</div>
+          <div class="clinic-name">Smiles Dental Aurora</div>
+          <div class="tagline">Your 24/7 AI Patient Coordinator</div>
+          <div class="pitch">
+            I built a custom AI assistant trained on <strong>smilesdentalaurora.ca</strong>.
+            It answers patient questions, captures leads, and handles after-hours inquiries — all automatically.
+          </div>
+          <div class="gaps">
+            <div class="gaps-label">Opportunities we found:</div>
+            <span class="gap">No blog</span> <span class="gap">No online booking</span>
+          </div>
+          <div class="cta">
+            <strong>Try it now:</strong> Scan the QR code or visit the link below
+          </div>
+          <div class="url">https://aurora-dental-ai.vercel.app/?demo=smiles-dental-aurora</div>
+          <div class="contact">
+            Carson Roell &bull; Local Automation Partners<br/>
+            carson.roell@gmail.com &bull; Aurora, ON
+          </div>
+        </div>
+        <div class="card-right">
+          <img src="data:image/png;base64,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" alt="QR Code" class="qr" />
+          <div class="scan-label">Scan to see<br/>your AI assistant</div>
+          <div class="price-box">
+            <div class="price-from">Starting at</div>
+            <div class="price">$99<span>/mo</span></div>
+            <div class="price-note">Cancel anytime</div>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="card">
+        <div class="card-left">
+          <div class="brand">Aurora Dental AI</div>
+          <div class="clinic-name">Woo Dental</div>
+          <div class="tagline">Your 24/7 AI Patient Coordinator</div>
+          <div class="pitch">
+            I built a custom AI assistant trained on <strong>wdentistry.ca</strong>.
+            It answers patient questions, captures leads, and handles after-hours inquiries — all automatically.
+          </div>
+          <div class="gaps">
+            <div class="gaps-label">Opportunities we found:</div>
+            <span class="gap">No blog</span> <span class="gap">No online booking</span>
+          </div>
+          <div class="cta">
+            <strong>Try it now:</strong> Scan the QR code or visit the link below
+          </div>
+          <div class="url">https://aurora-dental-ai.vercel.app/?demo=woo-dental</div>
+          <div class="contact">
+            Carson Roell &bull; Local Automation Partners<br/>
+            carson.roell@gmail.com &bull; Aurora, ON
+          </div>
+        </div>
+        <div class="card-right">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAAAAAklEQVR4AewaftIAAAgcSURBVO3B0Y0jy65FwdUJ+UFD6AxNozM0hJbMm+9EEq8KJTV05u6Inz9/ISJHCxEZLURktBCR0UJERgsRGb0YmAffrCs5MQ+u6kpOzIOnupI7zINP6ErewTzYdSV3mAffrCvZLURktBCR0UJERgsRGS1EZPTipq7kN5kH79CV/Nd0JSfmwUlXsjMPvl1X8pvMg6sWIjJaiMhoISKjhYiMFiIyevEm5sFTXclTXcmndCVPmQdXmQcnXcmJeXBVV3KHefCbzIOnupKnFiIyWojIaCEio4WIjF78Y8yDq7qSO8yDXVdyYh481ZU81ZW8Q1eyMw9OupJ/xUJERgsRGS1EZLQQkdFCREYv/jFdyYl5cFVXcmIePNWVfEpXsjMPTroS+f8tRGS0EJHRQkRGCxEZLURk9OJNupL/RebBbzMPrupK7jAPTrqS39SVfIOFiIwWIjJaiMhoISKjFzeZB9/MPDjpSnbmwUlXclVXcmIe3GEe7LqSO7qSnXlw0pV8C/PgWy1EZLQQkdFCREYLERktRGT0YtCV/Ou6kk/pSu7oSnbmwVNdybfoSv5rFiIyWojIaCEio4WIjBYiMnoxMA9OupIT8+CqruTEPHiqKzkxD36TeXDSlZyYB7/JPLjDPHjKPDjpSq4yD066kp15cEdXsluIyGghIqOFiIwWIjJaiMjoxU3mwUlXcpV5cNKVfEpXsjMPTrqSp7qSp7qSE/PgxDy4qiu5wzzYdSXvYB7supI7zINPWIjIaCEio4WIjBYiMnpxU1fyVFdylXlw0pXcYR48ZR7supIT8+CkKznpSnbmwUlX8inmwVXmwaeYB3d0JTvz4KmFiIwWIjJaiMhoISKjhYiMfv78xYF5cEdXsjMP7uhKPsU82HUlJ+bBSVeyMw8+pSs5MQ+u6krewTy4qiu5wzzYdSUn5sFJV/IJCxEZLURktBCR0UJERgsRGb0YdCUn5sGnmAef0pU8ZR7supI7zIOTruSpruQp8+Ap8+CkK7nKPPgGCxEZLURktBCR0UJERi8G5sFJV3JiHlzVlZyYB7uu5MQ8uMM82HUlT5kHJ13JSVdyYh48ZR7supIT8+CkK7nKPDjpSp7qSk7Mg6vMg5Ou5KqFiIwWIjJaiMhoISKjhYiMXrxJV3KVeXDSlezMg5Ou5A7z4Kqu5MQ8eMo8uKorucM82JkHJ13JbzMPTrqSnXlw0pVc1ZU8tRCR0UJERgsRGS1EZLQQkdGLQVfyKV3JVV3JN+tKTsyDk67kxDx4qiu5yjx4qis5MQ+e6kpOzIOrupKnFiIyWojIaCEio4WIjBYiMnrxJubBris5MQ9OupKdefAp5sFT5sFJV3JiHjxlHpx0JTvz4L/IPDjpSk7Mg09YiMhoISKjhYiMFiIyevEmXclT5sGuK7nDPDjpSnbmwUlX8pR5cEdXsjMPTrqSp7qSE/PgKvPgt5kHJ13Jzjy4oyvZLURktBCR0UJERgsRGS1EZPTz5y/ewDx4qivZmQcnXckd5sGuK7nDPNh1JSfmwad0JU+ZB3d0JTvz4Ld1JSfmwVVdyVULERktRGS0EJHRQkRGCxEZ/fz5ixvMg6e6khPzYNeVfDPz4KQrucM82HUl/0XmwR1dyc48OOlKftNCREYLERktRGS0EJHRz5+/eAPzYNeVPGUe3NGVPGUenHQlO/PgpCv5FPPgqq7kxDw46UquMg9OupJPMQ+u6kpOzIOTrmS3EJHRQkRGCxEZLURktBCR0YuBeXBHV3KVeXBVV/IO5sFVXcmJebDrSu4wD066kp158JR58A7mwa4rucM8OOlKrupKTsyDT1iIyGghIqOFiIwWIjJaiMjo589fvIF5sOtKnjIP3qEruco8eKorucM8uKoruco8OOlKTsyDp7qSE/PgU7qSnXlwR1eyW4jIaCEio4WIjBYiMlqIyOjFTebBSVeyMw+e6kpOzIOTruTEPNh1JSddyTfoSk7Mg9/WlezMgzu6khPzYNeVfEpXctVCREYLERktRGS0EJHRi4F5cNKVnJgHV3UlJ+bBzjw46Uru6Ep25sFJV3JiHuy6khPz4I6uZGce3NGV7MyDdzAPrjIPnjIPTrqS37QQkdFCREYLERktRGS0EJHRz5+/+IeYB091JSfmwTfoSk7Mg11X8inmwUlX8pR5cEdX8gkLERktRGS0EJHRQkRGCxEZvRiYB9+sK7mjK3mqK7nKPDjpSk7Mg11X8i3Mg6fMg5Ou5Kqu5Crz4KQruWohIqOFiIwWIjJaiMhoISKjFzd1Jb/JPHgH82DXlZyYByddyVVdyTcwD75FV/KUeXBVV/LUQkRGCxEZLURktBCR0Ys3MQ+e6kqe6kquMg/uMA+e6kpOupKdeXDSlVzVlZyYB59iHnxKV3JiHuzMg5Ou5KqFiIwWIjJaiMhoISKjhYiMXvxjzIOTruSqruSbmQcnXcnOPDjpSk7Mg6u6kncwD3ZdyYl5cFVXcmIenHQlu4WIjBYiMlqIyGghIqOFiIxe/I8wDz7BPLijK3mqK7mqKzkxD54yD75FV3JVV3LVQkRGCxEZLURktBCR0Ys36Uq+QVfyKebBris5MQ9OzINPMQ92XclJV3JiHpx0JTvz4I6u5MQ82JkHn2IenHQlu4WIjBYiMlqIyGghIqOFiIx+/vzFgXnwzbqSE/PgpCvZmQd3dCU78+AdupKdeXBHV3KVeXDSlXyKeXDSlezMg6e6kqcWIjJaiMhoISKjhYiMFiIy+vnzFyJytBCR0UJERgsRGS1EZPR/sffyFPBLHdAAAAAASUVORK5CYII=" alt="QR Code" class="qr" />
+          <div class="scan-label">Scan to see<br/>your AI assistant</div>
+          <div class="price-box">
+            <div class="price-from">Starting at</div>
+            <div class="price">$99<span>/mo</span></div>
+            <div class="price-note">Cancel anytime</div>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="card">
+        <div class="card-left">
+          <div class="brand">Aurora Dental AI</div>
+          <div class="clinic-name">Aurora North Dental</div>
+          <div class="tagline">Your 24/7 AI Patient Coordinator</div>
+          <div class="pitch">
+            I built a custom AI assistant trained on <strong>auroranorthdental.ca</strong>.
+            It answers patient questions, captures leads, and handles after-hours inquiries — all automatically.
+          </div>
+          <div class="gaps">
+            <div class="gaps-label">Opportunities we found:</div>
+            <span class="gap">No blog</span> <span class="gap">No online booking</span>
+          </div>
+          <div class="cta">
+            <strong>Try it now:</strong> Scan the QR code or visit the link below
+          </div>
+          <div class="url">https://aurora-dental-ai.vercel.app/?demo=aurora-north-dental</div>
+          <div class="contact">
+            Carson Roell &bull; Local Automation Partners<br/>
+            carson.roell@gmail.com &bull; Aurora, ON
+          </div>
+        </div>
+        <div class="card-right">
+          <img src="data:image/png;base64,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" alt="QR Code" class="qr" />
+          <div class="scan-label">Scan to see<br/>your AI assistant</div>
+          <div class="price-box">
+            <div class="price-from">Starting at</div>
+            <div class="price">$99<span>/mo</span></div>
+            <div class="price-note">Cancel anytime</div>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="card">
+        <div class="card-left">
+          <div class="brand">Aurora Dental AI</div>
+          <div class="clinic-name">Dentistry on Mosley</div>
+          <div class="tagline">Your 24/7 AI Patient Coordinator</div>
+          <div class="pitch">
+            I built a custom AI assistant trained on <strong>dentistryonmosley.ca</strong>.
+            It answers patient questions, captures leads, and handles after-hours inquiries — all automatically.
+          </div>
+          <div class="gaps">
+            <div class="gaps-label">Opportunities we found:</div>
+            <span class="gap">No blog</span> <span class="gap">No online booking</span>
+          </div>
+          <div class="cta">
+            <strong>Try it now:</strong> Scan the QR code or visit the link below
+          </div>
+          <div class="url">https://aurora-dental-ai.vercel.app/?demo=dentistry-on-mosley</div>
+          <div class="contact">
+            Carson Roell &bull; Local Automation Partners<br/>
+            carson.roell@gmail.com &bull; Aurora, ON
+          </div>
+        </div>
+        <div class="card-right">
+          <img src="data:image/png;base64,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" alt="QR Code" class="qr" />
+          <div class="scan-label">Scan to see<br/>your AI assistant</div>
+          <div class="price-box">
+            <div class="price-from">Starting at</div>
+            <div class="price">$99<span>/mo</span></div>
+            <div class="price-note">Cancel anytime</div>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="card">
+        <div class="card-left">
+          <div class="brand">Aurora Dental AI</div>
+          <div class="clinic-name">ABN Family Dental</div>
+          <div class="tagline">Your 24/7 AI Patient Coordinator</div>
+          <div class="pitch">
+            I built a custom AI assistant trained on <strong>abnfamilydental.ca</strong>.
+            It answers patient questions, captures leads, and handles after-hours inquiries — all automatically.
+          </div>
+          <div class="gaps">
+            <div class="gaps-label">Opportunities we found:</div>
+            <span class="gap">No blog</span> <span class="gap">No online booking</span>
+          </div>
+          <div class="cta">
+            <strong>Try it now:</strong> Scan the QR code or visit the link below
+          </div>
+          <div class="url">https://aurora-dental-ai.vercel.app/?demo=abn-family-dental</div>
+          <div class="contact">
+            Carson Roell &bull; Local Automation Partners<br/>
+            carson.roell@gmail.com &bull; Aurora, ON
+          </div>
+        </div>
+        <div class="card-right">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAAAAAklEQVR4AewaftIAAAghSURBVO3B0Y0jyQ5FwdMJ+UFD6AxNozM0hJbMm+9CEi8LJQm9uzfi589fiMjWQkRGCxEZLURktBCR0UJERi8G5sFv1pXcYR58QlfyDubBJ3Ql72AeXHUld5gHv1lXcrUQkdFCREYLERktRGS0EJHRi5u6km8yDz6lK7nDPHjKPDjVlXybebDTlVyZBztdyR1dyTeZB6cWIjJaiMhoISKjhYiMFiIyevEm5sFTXclT5sFT5sFT5sFOV/JN5sEdXcmOefBN5sFTXclTCxEZLURktBCR0UJERi/+w8yDT+lKdsyDna7kyjzY6Up2zIOrruQdupIr8+DfbiEio4WIjBYiMlqIyGghIqMX/2FdyaeYB3eYB6fMg6fMg52uZMc8uOpK/u0WIjJaiMhoISKjhYiMFiIyevEmXYn8f13JN5kH79CVXJkHO13JU13Jb7AQkdFCREYLERktRGT04ibz4J+oK7kyD3a6kh3z4KoreQfz4Kor2TEPdrqSU13Jjnmw05V8innwWy1EZLQQkdFCREYLERktRGT0YtCV/Nt1JXd0Jb9BV3KqK9kxD+4wD57qSv5pFiIyWojIaCEio4WIjBYiMvr58xcb5sFOV7JjHnxTV3KHeXDVldxhHjzVlZwyD3a6kh3z4Kor+S3Mg2/qSp5aiMhoISKjhYiMFiIyWojI6MWbdCWnzINTXcmOefBtXcmVebDTldxhHlx1JTvmwSnzYKcrucM8uOpKPqUr2TEPTpkHd3QlVwsRGS1EZLQQkdFCREYv3sQ8ONWVnDIPvs082OlKTpkHd3Qlp7qSU+bBjnlwR1dyyjzY6UpOmQc7XcmOeXCqKzm1EJHRQkRGCxEZLURktBCR0c+fv/gHMg92upJT5sGndCWfYh7sdCWnzIOnupId82CnKzllHnxKV3JqISKjhYiMFiIyWojIaCEioxc3mQdPdSU75sGpruQO8+BUV/KUeXBHV3JlHux0JafMg52uZMc8OGUevIN58FRX8gkLERktRGS0EJHRQkRGP3/+4svMg1NdyY55cEdXcso8ONWV3GEe7HQlp8yDp7qSO8yDq67kDvNgpyt5yjx4qiu5WojIaCEio4WIjBYiMlqIyOjFm5gHV13JTldyyjx4B/PgE8yD36IrOWUe3NGVnDIP7jAPrrqST+lKTi1EZLQQkdFCREYLERktRGT08+cvbjAPdrqSK/Pgjq7klHmw05V8k3mw05XsmAenupKnzIN36EquzIN36EpOmQenupKnFiIyWojIaCEio4WIjBYiMnrxJubBqa5kxzz4FPPgE7qSHfNgpyvZMQ+uzIOdrmTHPLjqSu4wDz6lK9kxD57qSk6ZBztdydVCREYLERktRGS0EJHRi5u6kh3z4JR5sNOVnDIPnupKdsyD36Ar2TEPTpkHd3QlO+bBVVdyh3lwqivZMQ92zIOrruSphYiMFiIyWojIaCEio4WIjH7+/MWGebDTleyYB1ddyR3mwVNdyY558E/TlXybebDTlVyZB9/WleyYB6e6klMLERktRGS0EJHRQkRGCxEZ/fz5ixvMg0/pSp4yD3a6kivzYKcrOWUe7HQlO+bBqa7kKfPgjq5kxzx4qivZMQ8+oSvZMQ92upKrhYiMFiIyWojIaCEioxcD82CnK9kxD666kh3zYMc8+BTz4Kor2TEPnjIP7uhKrsyDna7kVFdyh3mw05VcmQe/RVdyZR48tRCR0UJERgsRGS1EZLQQkdGLm8yDU+bBHV3JKfPgjq7kyjzY6UqeMg92upId8+CUefApXcmOeXDVldxhHux0JU+ZB1ddyY55cGohIqOFiIwWIjJaiMhoISKjnz9/sWEe7HQlO+bBVVfylHlwR1dyyjy4oyt5yjw41ZXsmAc7XcmVefAOXck3mQc7XcmOeXCqKzm1EJHRQkRGCxEZLURktBCR0YsPMg/u6EquupI7zIOdruSqK9kxD06ZB+/QlZzqSk51JTvmwU5X8pR5sNOV/AbmwU5XcrUQkdFCREYLERktRGT04k26kk8wD+7oSnbMg6uuZKcr2TEPTnUlO+bBKfPgU7qSHfPgU8yDT+lKTpkHpxYiMlqIyGghIqOFiIwWIjJ6MehKfoOu5A7z4JR5cEdXcso82OlKdsyDbzIPdrqSHfPgVFfylHlwh3lw1ZU8tRCR0UJERgsRGS1EZLQQkdGLgXnwm3UlO13Jjnlw1ZXsmAc75sFT5sFOV3JlHux0JU+ZB99mHux0Jd/UlZxaiMhoISKjhYiMFiIyWojI6MVNXck3mQd3mAc7XcmprmTHPHiqK9kxD666kh3z4FPMg0/pSp4yD75pISKjhYiMFiIyWojI6MWbmAdPdSWfYh5cdSV3dCVX5sFOV7JjHux0JVfmwU5XsmMeXHUld5gHO13JlXmwYx58W1dyZR7c0ZVcLURktBCR0UJERgsRGS1EZPRCHulKdsyDna5kxzz4BPPgjq5kxzx4qis5ZR78BgsRGS1EZLQQkdFCREYLERm9kGPmwVVXstOV7JgHO13JlXlwR1dyZR7cYR58inlwqivZMQ9OdSVPLURktBCR0UJERgsRGb14k67kN+hKnjIPvs08uOpKdsyDna7km7qSHfPgjq7kyjzY6Up2zIOrruSphYiMFiIyWojIaCEio4WIjF7cZB78ZubBTldyZR48ZR7sdCVPmQc7XcmOeXDVldxhHux0JVfmwTuYB1ddyY55sNOVXJkHO13JqYWIjBYiMlqIyGghIqOFiIx+/vyFiGwtRGS0EJHRQkRGCxEZ/Q9rH+NWz2KojQAAAABJRU5ErkJggg==" alt="QR Code" class="qr" />
+          <div class="scan-label">Scan to see<br/>your AI assistant</div>
+          <div class="price-box">
+            <div class="price-from">Starting at</div>
+            <div class="price">$99<span>/mo</span></div>
+            <div class="price-note">Cancel anytime</div>
+          </div>
+        </div>
+      </div>
+    
+</body>
+</html>
