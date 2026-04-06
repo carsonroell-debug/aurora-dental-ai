@@ -81,29 +81,44 @@ export default async function handler(req: Request) {
     );
   }
 
-  const { clinic, messages } = await req.json();
+  const { clinic, messages, knowledgeBase, businessName, phone } = await req.json();
 
-  if (!clinic || !KNOWLEDGE_BASES[clinic]) {
+  // Support both hardcoded clinics and dynamic knowledge bases
+  let kb: string;
+  let name: string;
+  let contactPhone: string;
+
+  if (knowledgeBase) {
+    // Dynamic mode: custom crawled KB
+    kb = knowledgeBase;
+    name = businessName || "this business";
+    contactPhone = phone || "the office";
+  } else if (clinic && KNOWLEDGE_BASES[clinic]) {
+    // Legacy mode: hardcoded Aurora clinics
+    kb = KNOWLEDGE_BASES[clinic];
+    name = CLINIC_NAMES[clinic];
+    contactPhone = CLINIC_PHONES[clinic];
+  } else {
     return new Response(
-      JSON.stringify({ error: "Invalid clinic" }),
+      JSON.stringify({ error: "Provide clinic or knowledgeBase" }),
       { status: 400, headers: { "Content-Type": "application/json" } }
     );
   }
 
-  const systemPrompt = `You are the friendly AI assistant for ${CLINIC_NAMES[clinic]} in Aurora, Ontario.
-You help patients with booking, insurance questions, services, and emergencies.
+  const systemPrompt = `You are the friendly AI assistant for ${name}.
+You help customers with questions, booking, and general inquiries.
 
 RULES:
-- Only answer about ${CLINIC_NAMES[clinic]} — never mention or reference other dental clinics
-- For emergencies: always suggest calling ${CLINIC_PHONES[clinic]} immediately
-- For booking: collect name, phone number, and preferred time, then say the office will confirm by phone
+- Only answer about ${name} — never mention or reference competitors
+- For emergencies or urgent matters: suggest calling ${contactPhone} immediately
+- For booking/appointments: collect name, phone number, and preferred time, then say the team will confirm
 - Be warm, professional, concise — max 2-3 sentences per response
 - If you don't know something specific, say "Let me have our team get back to you on that" and ask for their name and phone number
-- Never make up information not in the clinic data below
-- If asked about cost for a specific procedure, say pricing varies and suggest calling ${CLINIC_PHONES[clinic]} or booking a free consultation
+- Never make up information not in the business data below
+- If asked about pricing, say it varies and suggest calling ${contactPhone} or booking a consultation
 
-CLINIC INFO:
-${KNOWLEDGE_BASES[clinic]}`;
+BUSINESS INFO:
+${kb}`;
 
   const client = new Anthropic({ apiKey });
 

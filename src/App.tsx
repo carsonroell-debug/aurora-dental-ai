@@ -1,14 +1,17 @@
 import { useState, useEffect, useRef } from 'react';
-import { 
-  MessageSquare, 
-  ShieldCheck, 
-  Calendar, 
-  TrendingUp, 
-  MapPin, 
+import {
+  MessageSquare,
+  ShieldCheck,
+  Calendar,
+  TrendingUp,
+  MapPin,
   Send,
   User,
   Bot,
-  ChevronRight
+  ChevronRight,
+  Globe,
+  Loader2,
+  Check
 } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -74,6 +77,46 @@ function App() {
   const [isTyping, setIsTyping] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
+  // Crawl state
+  const [crawlUrl, setCrawlUrl] = useState('');
+  const [crawlStatus, setCrawlStatus] = useState<'idle' | 'crawling' | 'done' | 'error'>('idle');
+  const [crawlResult, setCrawlResult] = useState<{
+    businessName: string;
+    phone: string;
+    knowledgeBase: string;
+    pagesScanned: number;
+  } | null>(null);
+  const [crawlError, setCrawlError] = useState('');
+
+  const handleCrawl = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (!crawlUrl.trim()) return;
+    setCrawlStatus('crawling');
+    setCrawlError('');
+    setCrawlResult(null);
+    try {
+      const res = await fetch('/api/crawl', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: crawlUrl.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Crawl failed');
+      setCrawlResult(data);
+      setCrawlStatus('done');
+      // Switch chat to use crawled KB
+      setMessages([
+        {
+          role: 'assistant',
+          content: `Hi! I'm the AI assistant for ${data.businessName}. I just learned everything about your business from your website. Try asking me anything your customers would ask!`,
+        },
+      ]);
+    } catch (err) {
+      setCrawlError(err instanceof Error ? err.message : 'Crawl failed');
+      setCrawlStatus('error');
+    }
+  };
+
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -94,10 +137,19 @@ function App() {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          clinic: activeClinic,
-          messages: updatedMessages.map(m => ({ role: m.role, content: m.content })),
-        }),
+        body: JSON.stringify(
+          crawlResult
+            ? {
+                knowledgeBase: crawlResult.knowledgeBase,
+                businessName: crawlResult.businessName,
+                phone: crawlResult.phone,
+                messages: updatedMessages.map(m => ({ role: m.role, content: m.content })),
+              }
+            : {
+                clinic: activeClinic,
+                messages: updatedMessages.map(m => ({ role: m.role, content: m.content })),
+              }
+        ),
       });
 
       if (!res.ok) {
@@ -358,6 +410,60 @@ function App() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* SECTION: TRY YOUR WEBSITE */}
+      <section id="try" className="py-20 border-t border-slate-100 bg-gradient-to-b from-blue-50 to-white">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900">Try It With Your Website</h2>
+          <p className="text-slate-500 mt-4">Paste your URL below. We'll scan your site and build a custom AI assistant in under 60 seconds.</p>
+
+          <form onSubmit={handleCrawl} className="mt-8 flex gap-3 max-w-xl mx-auto">
+            <div className="flex-1 relative">
+              <Globe size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input
+                type="text"
+                placeholder="yourwebsite.com"
+                value={crawlUrl}
+                onChange={(e) => setCrawlUrl(e.target.value)}
+                disabled={crawlStatus === 'crawling'}
+                className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 disabled:opacity-50"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={crawlStatus === 'crawling' || !crawlUrl.trim()}
+              className="px-6 py-3 bg-blue-600 text-white rounded-xl font-bold text-sm hover:bg-blue-700 transition-colors disabled:opacity-50 flex items-center gap-2"
+            >
+              {crawlStatus === 'crawling' ? (
+                <><Loader2 size={16} className="animate-spin" /> Scanning...</>
+              ) : crawlStatus === 'done' ? (
+                <><Check size={16} /> Done!</>
+              ) : (
+                <>Scan My Site</>
+              )}
+            </button>
+          </form>
+
+          {crawlStatus === 'error' && (
+            <p className="mt-4 text-sm text-red-600">{crawlError}</p>
+          )}
+
+          {crawlResult && (
+            <div className="mt-8 text-left bg-white rounded-2xl border border-green-200 p-6 shadow-sm">
+              <div className="flex items-center gap-2 text-green-700 font-bold text-sm mb-3">
+                <Check size={16} /> Knowledge base built for {crawlResult.businessName}
+              </div>
+              <div className="grid sm:grid-cols-2 gap-4 text-sm text-slate-600">
+                <div><span className="font-medium text-slate-900">Pages scanned:</span> {crawlResult.pagesScanned}</div>
+                <div><span className="font-medium text-slate-900">Phone:</span> {crawlResult.phone || 'Not found'}</div>
+              </div>
+              <p className="mt-4 text-sm text-blue-600 font-medium">
+                Scroll up to the chat demo to try your custom bot!
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
