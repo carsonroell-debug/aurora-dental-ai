@@ -1,0 +1,15 @@
+**Subject: After-hours lead for Prime Smile Dental**
+
+---
+
+Hi [Dentist Name],
+
+I noticed Prime Smile Dental doesn't have a blog yet—and you're missing out on capturing questions patients ask after hours.
+
+I built a custom AI chatbot for your practice that answers common dental questions, books appointments, and qualifies leads while you're closed.
+
+It's ready to demo here: https://aurora-dental-ai.vercel.app/?demo=prime-smile-dental-clinic
+
+Open to a quick 5-minute chat to see how it works?
+
+—[Your Name]

@@ -1,0 +1,18 @@
+**Subject: Your after-hours patient questions are going unanswered**
+
+---
+
+Hi,
+
+I was looking at St. Andrew's Dental Centre in Aurora and noticed you don't have a blog or online booking—so patients texting after 5pm hit a wall.
+
+I built you a custom AI that answers common questions, collects contact info, and books appointments 24/7. It's live here: https://aurora-dental-ai.vercel.app/?demo=st-andrew-s-dental-centre
+
+Open to a quick 5-minute chat about how this captures those after-hours leads?
+
+Thanks,
+[Your Name]
+
+---
+
+*Word count: 62 | No asks for permission, no hype, specific gaps mentioned, demo ready.*

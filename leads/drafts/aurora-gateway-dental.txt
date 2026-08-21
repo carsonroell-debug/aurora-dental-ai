@@ -1,0 +1,16 @@
+**Subject: Quick question about Aurora Gateway Dental's after-hours leads**
+
+---
+
+Hi there,
+
+I was checking out Aurora Gateway Dental's site and noticed you don't have a blog or online booking yet—which means you're probably getting calls at odd hours asking "Do you have openings next Tuesday?"
+
+I built a quick AI demo that handles those calls 24/7. It books appointments, answers FAQs, and frees up your front desk.
+
+See it live here: https://aurora-dental-ai.vercel.app/?demo=aurora-gateway-dental
+
+Open to a 5-minute chat to see how it works for you?
+
+Best,
+[Your name]

@@ -1,0 +1,24 @@
+**Subject: Quick thought on Aurora Family Dentistry's website**
+
+Hi there,
+
+I noticed Aurora Family Dentistry doesn't have a blog or online booking system—two things patients ask about constantly.
+
+I built a custom AI chatbot for your practice that handles both. It answers FAQs, captures after-hours inquiries, and books appointments automatically.
+
+See it live here: https://aurora-dental-ai.vercel.app/?demo=aurora-family-dentistry
+
+Open to a quick 5-minute chat about how this could work for your practice?
+
+Best,
+[Your Name]
+
+---
+
+**Why this works:**
+✓ Names their business & location  
+✓ Calls out specific gaps (no blog, no booking)  
+✓ Shows you've already built something (removes friction)  
+✓ Provides demo link immediately  
+✓ Clear CTA (5-min chat, not vague)  
+✓ Under 100 words, professional but approachable
